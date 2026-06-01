@@ -27,3 +27,24 @@ def stock(ticker: str):
 def signals(ticker: str):
 
     return get_signals(ticker)
+
+
+@app.get("/portfolio")
+def portfolio():
+
+    stocks = [
+        "RELIANCE.NS",
+        "TCS.NS",
+        "INFY.NS",
+        "HDFCBANK.NS"
+    ]
+
+    results = []
+
+    for ticker in stocks:
+        signal = get_signals(ticker)
+        results.append(signal)
+
+    return {
+        "portfolio": results
+    }
